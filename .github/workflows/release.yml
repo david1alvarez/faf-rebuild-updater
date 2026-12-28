@@ -1,0 +1,32 @@
+name: Release
+
+# Pushing a tag such as v0.1 publishes a release holding the README and the
+# three scripts, packed once as a zip and once as a tar.gz.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # needed to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build archives
+        run: |
+          name="faf-rebuild-updater-$GITHUB_REF_NAME"
+          files="README.md update-faf-rebuild-windows.ps1 update-faf-rebuild-macos.sh update-faf-rebuild-linux.sh"
+          git archive --format=zip    --prefix="$name/" -o "$name.zip"    HEAD $files
+          git archive --format=tar.gz --prefix="$name/" -o "$name.tar.gz" HEAD $files
+          ls -l "$name.zip" "$name.tar.gz"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="faf-rebuild-updater-$GITHUB_REF_NAME"
+          gh release create "$GITHUB_REF_NAME" "$name.zip" "$name.tar.gz" \
+            --title "$GITHUB_REF_NAME" --generate-notes

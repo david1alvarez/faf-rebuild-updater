@@ -9,7 +9,7 @@ These scripts install or update [RTS Core Engine](https://github.com/ThomasMonkm
 
 ## Get the files
 
-On the [GitHub page](https://github.com/david1alvarez/faf-rebuild-updater), click the green Code button and choose Download ZIP. Unzip it anywhere.
+Download the [latest release](https://github.com/david1alvarez/faf-rebuild-updater/releases/latest). Take the `.zip` on Windows or the `.tar.gz` on macOS and Linux, and unpack it anywhere.
 
 If you use git, you can clone it instead:
 
