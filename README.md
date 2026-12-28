@@ -7,9 +7,19 @@ These scripts install or update [RTS Core Engine](https://github.com/ThomasMonkm
 - You need your own copy of Supreme Commander: Forged Alliance (Steam or GOG).
 - Close the game if it is running.
 
+## Get the files
+
+On the [GitHub page](https://github.com/david1alvarez/faf-rebuild-updater), click the green Code button and choose Download ZIP. Unzip it anywhere.
+
+If you use git, you can clone it instead:
+
+```bash
+git clone https://github.com/david1alvarez/faf-rebuild-updater.git
+```
+
 ## Run it
 
-Open a terminal in this folder and run the script for your system.
+Open a terminal in that folder and run the script for your system.
 
 Windows (PowerShell):
 
